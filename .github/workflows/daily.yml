@@ -1,0 +1,58 @@
+name: daily-news-fetch
+
+on:
+  schedule:
+    # GitHub 的 cron 用 UTC：北京时间 08:00 = UTC 00:00；北京时间 18:00 = UTC 10:00
+    - cron: "0 0 * * *"
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "时间窗口（小时），默认 24"
+        required: false
+        default: "24"
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout
+        uses: actions/checkout@v4
+
+      - name: setup python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: install deps
+        run: pip install lxml
+
+      - name: run fetch
+        run: |
+          HOURS="${{ github.event.inputs.hours }}"
+          if [ -z "$HOURS" ]; then HOURS=24; fi
+          python collector/fetch.py --hours "$HOURS"
+
+      - name: show summary
+        if: always()
+        run: |
+          echo "===== errors ====="
+          cat errors/*.log 2>/dev/null | tail -30 || true
+          echo "===== logs ====="
+          cat logs/*.log 2>/dev/null | tail -20 || true
+
+      - name: commit results
+        if: always()
+        run: |
+          git config user.name "daily-news-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data candidates logs errors 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "chore(data): fetch $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
