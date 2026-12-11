@@ -1,0 +1,45 @@
+{
+  "version": 2,
+  "updated": "2026-12-10",
+  "notes": "分层渠道清单。type=rss 用 XML 解析，type=html 用 lxml 提取 <a> 标题并就近取日期。国际主流层受本地网络限制：Reuters/AP/FT/Bloomberg/SCMP/Nikkei/BBC 均不可达，WSJ RSS 镜像停留在 2025-01，故用境内可读的联合早报与第一财经替代；JS 渲染站（金十/澎湃/36氪/华尔街见闻/百度新闻）暂禁用，后续可接 API。",
+  "sources": [
+    {"name": "中国政府网", "layer": "official", "url": "https://www.gov.cn/", "type": "html", "enabled": true},
+    {"name": "中国政府网-政策", "layer": "official", "url": "https://www.gov.cn/zhengce/", "type": "html", "enabled": false, "note": "目录页 JS 渲染，静态无标题"},
+    {"name": "新华网-时政", "layer": "official", "url": "http://www.news.cn/politics/", "type": "html", "enabled": true},
+    {"name": "统计局-最新发布", "layer": "official", "url": "https://www.stats.gov.cn/sj/zxfb/", "type": "html", "enabled": true},
+    {"name": "人民银行", "layer": "official", "url": "https://www.pbc.gov.cn/", "type": "html", "enabled": true},
+    {"name": "外交部-发言人表态", "layer": "official", "url": "https://www.mfa.gov.cn/web/fyrbt_673021/", "type": "html", "enabled": true},
+    {"name": "商务部", "layer": "official", "url": "https://www.mofcom.gov.cn/", "type": "html", "enabled": true},
+    {"name": "发改委", "layer": "official", "url": "https://www.ndrc.gov.cn/", "type": "html", "enabled": true},
+    {"name": "证监会", "layer": "official", "url": "https://www.csrc.gov.cn/", "type": "html", "enabled": true},
+    {"name": "外汇局", "layer": "official", "url": "https://www.safe.gov.cn/", "type": "html", "enabled": true},
+
+    {"name": "联合早报-中国", "layer": "intl", "url": "https://www.zaobao.com/news/china", "type": "html", "enabled": true},
+    {"name": "联合早报-国际", "layer": "intl", "url": "https://www.zaobao.com/news/world", "type": "html", "enabled": true},
+    {"name": "第一财经", "layer": "intl", "url": "https://www.yicai.com/", "type": "html", "enabled": true},
+
+    {"name": "中新网-时政", "layer": "regional", "url": "https://www.chinanews.com.cn/rss/china.xml", "type": "rss", "enabled": true},
+    {"name": "中新网-国际", "layer": "regional", "url": "https://www.chinanews.com.cn/rss/world.xml", "type": "rss", "enabled": true},
+    {"name": "中新网-财经", "layer": "regional", "url": "https://www.chinanews.com.cn/rss/finance.xml", "type": "rss", "enabled": true},
+    {"name": "中新网-滚动", "layer": "regional", "url": "https://www.chinanews.com.cn/rss/scroll-news.xml", "type": "rss", "enabled": true},
+    {"name": "财新网", "layer": "regional", "url": "https://www.caixin.com/", "type": "html", "enabled": true},
+    {"name": "界面新闻", "layer": "regional", "url": "https://www.jiemian.com/", "type": "html", "enabled": true},
+    {"name": "财联社", "layer": "regional", "url": "https://www.cls.cn/", "type": "html", "enabled": true},
+    {"name": "证券时报", "layer": "regional", "url": "https://www.stcn.com/", "type": "html", "enabled": true},
+
+    {"name": "金十数据", "layer": "intl", "url": "https://www.jin10.com/", "type": "html", "enabled": false, "note": "JS 渲染，列表无静态标题"},
+    {"name": "澎湃新闻", "layer": "regional", "url": "https://www.thepaper.cn/", "type": "html", "enabled": false, "note": "JS 渲染"},
+    {"name": "36氪", "layer": "regional", "url": "https://www.36kr.com/", "type": "html", "enabled": false, "note": "JS 渲染"},
+    {"name": "华尔街见闻", "layer": "regional", "url": "https://wallstreetcn.com/", "type": "html", "enabled": false, "note": "JS 渲染"},
+    {"name": "百度新闻-热点", "layer": "agg", "url": "https://news.baidu.com/", "type": "html", "enabled": false, "note": "链接为站内检索页，标题不可用"},
+    {"name": "中国政府网-最新政策", "layer": "official", "url": "https://www.gov.cn/zhengce/zuixin/", "type": "html", "enabled": false, "note": "JS 渲染列表，返回 0 条"},
+    {"name": "Reuters", "layer": "intl", "url": "https://www.reuters.com/", "type": "html", "enabled": false, "note": "本地网络超时"},
+    {"name": "AP", "layer": "intl", "url": "https://apnews.com/", "type": "html", "enabled": false, "note": "403"},
+    {"name": "FT中文网", "layer": "intl", "url": "https://www.ftchinese.com/", "type": "html", "enabled": false, "note": "超时"},
+    {"name": "日经中文网", "layer": "intl", "url": "https://cn.nikkei.com/", "type": "html", "enabled": false, "note": "超时"},
+    {"name": "SCMP", "layer": "regional", "url": "https://www.scmp.com/", "type": "html", "enabled": false, "note": "超时"},
+    {"name": "WSJ-World", "layer": "intl", "url": "https://feeds.a.dj.com/rss/RSSWorldNews.xml", "type": "rss", "enabled": false, "note": "RSS 内容停留在 2025-01"},
+    {"name": "WSJ-US", "layer": "intl", "url": "https://feeds.a.dj.com/rss/RSSUSNews.xml", "type": "rss", "enabled": false, "note": "只有标题无日期"},
+    {"name": "海关总署", "layer": "official", "url": "https://www.customs.gov.cn/", "type": "html", "enabled": false, "note": "证书校验失败/412"}
+  ]
+}

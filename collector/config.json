@@ -1,0 +1,8 @@
+{
+  "proxy": {
+    "enabled": false,
+    "port": 7897,
+    "mode": "prompt",
+    "promptTimeoutSec": 180
+  }
+}
